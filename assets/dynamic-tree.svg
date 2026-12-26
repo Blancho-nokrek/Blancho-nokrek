@@ -1,139 +1,137 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="380">
   <defs>
-    <linearGradient id="bgTree" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0e14"/>
-      <stop offset="100%" stop-color="#101522"/>
+    <linearGradient id="bgCyberTree" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080c"/>
+      <stop offset="100%" stop-color="#091118"/>
     </linearGradient>
-    <linearGradient id="trunk" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+    <linearGradient id="trunkSec" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
     </linearGradient>
-    <filter id="gNode" x="-40%" y="-40%" width="180%" height="180%">
+    <filter id="gSec" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="2.5" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <pattern id="gridTree" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.7" fill="#ffffff" fill-opacity="0.04"/>
+    <pattern id="gridSec" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#00ff88" fill-opacity="0.08"/>
     </pattern>
   </defs>
 
   <style>
     @keyframes pulse {
-      0%, 100% { opacity: 0.65; }
+      0%, 100% { opacity: 0.55; }
       50% { opacity: 1; }
     }
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; }
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
-    .p { animation: pulse 2.8s ease-in-out infinite; }
+    .p { animation: pulse 2.2s ease-in-out infinite; }
   </style>
 
-  <rect x="0.75" y="0.75" width="918.5" height="378.5" rx="12" fill="url(#bgTree)" stroke="#1f2738" stroke-width="1.5"/>
-  <rect x="1" y="1" width="918" height="378" rx="12" fill="url(#gridTree)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="378.5" rx="12" fill="url(#bgCyberTree)" stroke="#123026" stroke-width="1.5"/>
+  <rect x="1" y="1" width="918" height="378" rx="12" fill="url(#gridSec)"/>
 
   <!-- Header Strip -->
-  <line x1="1" y1="38" x2="919" y2="38" stroke="#1b2232" stroke-width="1"/>
-  <circle cx="22" cy="19" r="3.5" fill="#818cf8" class="p"/>
-  <text x="36" y="23" class="mono" font-size="11.5" fill="#9ca3af">architecture.tree — Blancho-nokrek</text>
-  <text x="896" y="23" text-anchor="end" class="mono" font-size="11" fill="#34d399">LIVE GRAPH</text>
+  <line x1="1" y1="38" x2="919" y2="38" stroke="#102921" stroke-width="1"/>
+  <circle cx="22" cy="19" r="3.5" fill="#00ff88" class="p" filter="url(#gSec)"/>
+  <text x="36" y="23" class="mono" font-size="11.5" fill="#86a399">cybersec.tree — /root/Blancho-nokrek</text>
+  <text x="896" y="23" text-anchor="end" class="mono" font-size="11" fill="#00e5ff">NET_TOPOLOGY :: LIVE</text>
 
   <!-- Main Vertical Trunk -->
-  <path d="M460,330 L460,225" fill="none" stroke="url(#trunk)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M460,330 L460,225" fill="none" stroke="url(#trunkSec)" stroke-width="2.5" stroke-linecap="round"/>
 
   <!-- Primary Branches -->
-  <path d="M460,225 C400,210 340,190 265,175" fill="none" stroke="#26324a" stroke-width="2"/>
-  <path d="M460,225 L460,120" fill="none" stroke="#26324a" stroke-width="2"/>
-  <path d="M460,225 C520,210 580,190 655,175" fill="none" stroke="#26324a" stroke-width="2"/>
+  <path d="M460,225 C400,210 340,190 265,175" fill="none" stroke="#163c30" stroke-width="2"/>
+  <path d="M460,225 L460,120" fill="none" stroke="#163c30" stroke-width="2"/>
+  <path d="M460,225 C520,210 580,190 655,175" fill="none" stroke="#163c30" stroke-width="2"/>
 
-  <!-- Left Sub-Branches (Tech) -->
-  <path d="M265,175 C215,155 180,125 135,112" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
-  <path d="M265,175 C210,175 170,178 135,180" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
-  <path d="M265,175 C215,205 180,235 135,248" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
+  <!-- Left Sub-Branches: Languages -->
+  <path d="M265,175 C215,155 180,125 135,112" fill="none" stroke="#123127" stroke-width="1.5"/>
+  <path d="M265,175 C210,175 170,178 135,180" fill="none" stroke="#123127" stroke-width="1.5"/>
+  <path d="M265,175 C215,205 180,235 135,248" fill="none" stroke="#123127" stroke-width="1.5"/>
 
-  <!-- Top Sub-Branches (Mindset) -->
-  <path d="M460,120 C425,105 405,92 368,84" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
-  <path d="M460,120 C495,105 515,92 552,84" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
+  <!-- Top Sub-Branches: Identity & Focus -->
+  <path d="M460,120 C425,105 405,92 368,84" fill="none" stroke="#123127" stroke-width="1.5"/>
+  <path d="M460,120 C495,105 515,92 552,84" fill="none" stroke="#123127" stroke-width="1.5"/>
 
-  <!-- Right Sub-Branches (Repos) -->
-  <path d="M655,175 C705,155 740,125 785,112" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
-  <path d="M655,175 C710,175 750,178 785,180" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
-  <path d="M655,175 C705,205 740,235 785,248" fill="none" stroke="#1f2c42" stroke-width="1.5"/>
+  <!-- Right Sub-Branches: OS & Security -->
+  <path d="M655,175 C705,155 740,125 785,112" fill="none" stroke="#123127" stroke-width="1.5"/>
+  <path d="M655,175 C710,175 750,178 785,180" fill="none" stroke="#123127" stroke-width="1.5"/>
+  <path d="M655,175 C705,205 740,235 785,248" fill="none" stroke="#123127" stroke-width="1.5"/>
 
-  <!-- Animated Glowing Data Pulses Flowing Up The Tree -->
-  <circle r="3" fill="#34d399" filter="url(#gNode)">
-    <animateMotion dur="2.2s" repeatCount="indefinite" path="M460,330 L460,225"/>
+  <!-- Animated Glowing Packets -->
+  <circle r="3" fill="#00ff88" filter="url(#gSec)">
+    <animateMotion dur="2.1s" repeatCount="indefinite" path="M460,330 L460,225"/>
   </circle>
-  <circle r="2.8" fill="#38bdf8" filter="url(#gNode)">
-    <animateMotion dur="2.6s" begin="0.5s" repeatCount="indefinite" path="M460,225 C400,210 340,190 265,175 C215,155 180,125 135,112"/>
+  <circle r="2.8" fill="#00e5ff" filter="url(#gSec)">
+    <animateMotion dur="2.5s" begin="0.4s" repeatCount="indefinite" path="M460,225 C400,210 340,190 265,175 C215,155 180,125 135,112"/>
   </circle>
-  <circle r="2.6" fill="#38bdf8" filter="url(#gNode)">
-    <animateMotion dur="2.8s" begin="1.1s" repeatCount="indefinite" path="M460,225 C400,210 340,190 265,175 C215,205 180,235 135,248"/>
+  <circle r="2.6" fill="#00ff88" filter="url(#gSec)">
+    <animateMotion dur="2.7s" begin="1.1s" repeatCount="indefinite" path="M460,225 C400,210 340,190 265,175 C215,205 180,235 135,248"/>
   </circle>
-  <circle r="2.8" fill="#818cf8" filter="url(#gNode)">
-    <animateMotion dur="2.4s" begin="0.7s" repeatCount="indefinite" path="M460,225 L460,120 C425,105 405,92 368,84"/>
+  <circle r="2.8" fill="#00ff88" filter="url(#gSec)">
+    <animateMotion dur="2.3s" begin="0.6s" repeatCount="indefinite" path="M460,225 L460,120 C425,105 405,92 368,84"/>
   </circle>
-  <circle r="2.8" fill="#818cf8" filter="url(#gNode)">
-    <animateMotion dur="2.4s" begin="1.5s" repeatCount="indefinite" path="M460,225 L460,120 C495,105 515,92 552,84"/>
+  <circle r="2.8" fill="#00e5ff" filter="url(#gSec)">
+    <animateMotion dur="2.3s" begin="1.4s" repeatCount="indefinite" path="M460,225 L460,120 C495,105 515,92 552,84"/>
   </circle>
-  <circle r="2.8" fill="#c084fc" filter="url(#gNode)">
-    <animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" path="M460,225 C520,210 580,190 655,175 C705,155 740,125 785,112"/>
+  <circle r="2.8" fill="#00e5ff" filter="url(#gSec)">
+    <animateMotion dur="2.5s" begin="0.5s" repeatCount="indefinite" path="M460,225 C520,210 580,190 655,175 C705,155 740,125 785,112"/>
   </circle>
-  <circle r="2.6" fill="#34d399" filter="url(#gNode)">
-    <animateMotion dur="2.9s" begin="1.3s" repeatCount="indefinite" path="M460,225 C520,210 580,190 655,175 C705,205 740,235 785,248"/>
+  <circle r="2.6" fill="#00ff88" filter="url(#gSec)">
+    <animateMotion dur="2.8s" begin="1.3s" repeatCount="indefinite" path="M460,225 C520,210 580,190 655,175 C705,205 740,235 785,248"/>
   </circle>
 
   <!-- Root Pill -->
-  <rect x="372" y="316" width="176" height="34" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
-  <text x="460" y="338" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#34d399">@Blancho-nokrek</text>
+  <rect x="364" y="316" width="192" height="34" rx="8" fill="#081310" stroke="#00ff88" stroke-width="1.5"/>
+  <text x="460" y="338" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#00ff88">root@Blancho-nokrek</text>
 
   <!-- Center Hub -->
-  <circle cx="460" cy="225" r="8" fill="#0b0e14" stroke="#38bdf8" stroke-width="2.2" filter="url(#gNode)"/>
+  <circle cx="460" cy="225" r="8" fill="#05080c" stroke="#00e5ff" stroke-width="2.2" filter="url(#gSec)"/>
 
-  <!-- Branch Hubs -->
-  <rect x="212" y="160" width="106" height="30" rx="7" fill="#111827" stroke="#38bdf8" stroke-width="1.3"/>
-  <text x="265" y="179" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#38bdf8">stack/</text>
+  <!-- Category Hubs -->
+  <rect x="208" y="160" width="114" height="30" rx="7" fill="#081310" stroke="#00e5ff" stroke-width="1.3"/>
+  <text x="265" y="179" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#00e5ff">languages/</text>
 
-  <rect x="404" y="105" width="112" height="30" rx="7" fill="#111827" stroke="#818cf8" stroke-width="1.3"/>
-  <text x="460" y="124" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#818cf8">mindset/</text>
+  <rect x="400" y="105" width="120" height="30" rx="7" fill="#081310" stroke="#00ff88" stroke-width="1.3"/>
+  <text x="460" y="124" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#00ff88">cyber_core/</text>
 
-  <rect x="602" y="160" width="106" height="30" rx="7" fill="#111827" stroke="#c084fc" stroke-width="1.3"/>
-  <text x="655" y="179" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#c084fc">repos/</text>
+  <rect x="600" y="160" width="110" height="30" rx="7" fill="#081310" stroke="#00e5ff" stroke-width="1.3"/>
+  <text x="655" y="179" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#00e5ff">systems/</text>
 
-  <!-- Left Leaf Pills -->
-  <rect x="32" y="98" width="112" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="46" cy="112" r="3.5" fill="#38bdf8"/>
-  <text x="94" y="116" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">TypeScript</text>
+  <!-- Left Leaf Pills: C, Java, Python -->
+  <rect x="32" y="98" width="112" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="46" cy="112" r="3.5" fill="#00e5ff"/>
+  <text x="94" y="116" text-anchor="middle" class="mono" font-size="12" fill="#e6fff5">C Lang</text>
 
-  <rect x="32" y="166" width="112" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="46" cy="180" r="3.5" fill="#818cf8"/>
-  <text x="94" y="184" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">Kotlin</text>
+  <rect x="32" y="166" width="112" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="46" cy="180" r="3.5" fill="#00ff88"/>
+  <text x="94" y="184" text-anchor="middle" class="mono" font-size="12" fill="#e6fff5">Java</text>
 
-  <rect x="32" y="234" width="112" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="46" cy="248" r="3.5" fill="#34d399"/>
-  <text x="94" y="252" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">HTML / CSS</text>
+  <rect x="32" y="234" width="112" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="46" cy="248" r="3.5" fill="#00e5ff"/>
+  <text x="94" y="252" text-anchor="middle" class="mono" font-size="12" fill="#e6fff5">Python</text>
 
-  <!-- Top Leaf Pills -->
-  <rect x="262" y="70" width="112" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="276" cy="84" r="3.5" fill="#818cf8"/>
-  <text x="324" y="88" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">learn.fast</text>
+  <!-- Top Leaf Pills: CSE @ SMUCT & Cybersecurity -->
+  <rect x="242" y="70" width="132" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="256" cy="84" r="3.5" fill="#00ff88"/>
+  <text x="314" y="88" text-anchor="middle" class="mono" font-size="11.5" fill="#e6fff5">CSE @ SMUCT</text>
 
-  <rect x="546" y="70" width="116" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="560" cy="84" r="3.5" fill="#34d399"/>
-  <text x="610" y="88" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">ship.clean</text>
+  <rect x="546" y="70" width="136" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="560" cy="84" r="3.5" fill="#00e5ff"/>
+  <text x="620" y="88" text-anchor="middle" class="mono" font-size="11.5" fill="#e6fff5">Cybersecurity</text>
 
-  <!-- Right Leaf Pills -->
-  <rect x="776" y="98" width="118" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="790" cy="112" r="3.5" fill="#c084fc"/>
-  <text x="840" y="116" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">Nill-Book</text>
+  <!-- Right Leaf Pills: Linux, Windows, Networking -->
+  <rect x="776" y="98" width="116" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="790" cy="112" r="3.5" fill="#00ff88"/>
+  <text x="840" y="116" text-anchor="middle" class="mono" font-size="12" fill="#e6fff5">Linux</text>
 
-  <rect x="776" y="166" width="118" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="790" cy="180" r="3.5" fill="#38bdf8"/>
-  <text x="840" y="184" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">Salmikkhang</text>
+  <rect x="776" y="166" width="116" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="790" cy="180" r="3.5" fill="#00e5ff"/>
+  <text x="840" y="184" text-anchor="middle" class="mono" font-size="12" fill="#e6fff5">Windows</text>
 
-  <rect x="776" y="234" width="118" height="28" rx="6" fill="#0f1522" stroke="#1f2b40" stroke-width="1.2"/>
-  <circle cx="790" cy="248" r="3.5" fill="#34d399"/>
-  <text x="840" y="252" text-anchor="middle" class="mono" font-size="11.5" fill="#e5e7eb">Kuicha/Mewni</text>
+  <rect x="776" y="234" width="116" height="28" rx="6" fill="#091418" stroke="#163b30" stroke-width="1.2"/>
+  <circle cx="790" cy="248" r="3.5" fill="#00ff88"/>
+  <text x="840" y="252" text-anchor="middle" class="mono" font-size="11.5" fill="#e6fff5">NetSec</text>
 </svg>
