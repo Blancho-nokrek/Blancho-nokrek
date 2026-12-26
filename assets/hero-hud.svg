@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="100%" height="270">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="55%" stop-color="#0f1420"/>
+      <stop offset="100%" stop-color="#0c101a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="softGlow" cx="75%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#34d399" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowDot" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes pulseLive {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes scanBar {
+      0% { transform: scaleX(0.35); }
+      50% { transform: scaleX(1); }
+      100% { transform: scaleX(0.35); }
+    }
+    @keyframes nodeBreath {
+      0%, 100% { stroke-opacity: 0.55; }
+      50% { stroke-opacity: 1; }
+    }
+    .live-dot { animation: pulseLive 2.2s ease-in-out infinite; }
+    .scan-bar { transform-box: fill-box; transform-origin: left center; animation: scanBar 5.5s ease-in-out infinite; }
+    .node-ring { animation: nodeBreath 3s ease-in-out infinite; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Ubuntu, sans-serif; }
+  </style>
+
+  <!-- Main Card Frame -->
+  <rect x="0.75" y="0.75" width="918.5" height="268.5" rx="12" fill="url(#cardBg)" stroke="#1f2738" stroke-width="1.5"/>
+  <rect x="1" y="1" width="918" height="268" rx="12" fill="url(#dotGrid)"/>
+  <rect x="1" y="1" width="918" height="268" rx="12" fill="url(#softGlow)"/>
+
+  <!-- Top HUD Bar -->
+  <line x1="1" y1="36" x2="919" y2="36" stroke="#1b2232" stroke-width="1"/>
+  <circle class="live-dot" cx="24" cy="18" r="3.5" fill="#34d399" filter="url(#glowDot)"/>
+  <text x="36" y="22" class="mono" font-size="11.5" fill="#6b7280">main</text>
+  <text x="896" y="22" text-anchor="end" class="mono" font-size="11.5" fill="#6b7280">HEAD → mindset/live</text>
+
+  <!-- Bottom HUD Bar -->
+  <line x1="1" y1="234" x2="919" y2="234" stroke="#1b2232" stroke-width="1"/>
+  <text x="24" y="255" class="mono" font-size="11" fill="#4b5563">blancho@github:~$</text>
+  <text x="148" y="255" class="mono" font-size="11" fill="#34d399">status: building</text>
+  <rect x="840" y="244" width="8" height="14" rx="1.5" fill="#818cf8" class="live-dot"/>
+  <text x="854" y="255" class="mono" font-size="11.5" fill="#6b7280">2.6.0</text>
+
+  <!-- Vertical Hairline Divider -->
+  <line x1="548" y1="36" x2="548" y2="234" stroke="#1b2232" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Identity & Telemetry -->
+  <text x="36" y="72" class="mono" font-size="11" fill="#34d399" letter-spacing="2">// GREETINGS</text>
+  <text x="36" y="116" class="sans" font-size="40" font-weight="800" fill="#f3f4f6" letter-spacing="-0.5">Blancho Nokrek</text>
+  <text x="36" y="143" class="mono" font-size="13.5" font-weight="600" fill="#818cf8" letter-spacing="2.4">WEB · ANDROID · CREATIVE MINDSET</text>
+  <text x="36" y="176" class="mono" font-size="13" fill="#9ca3af">TypeScript · Kotlin · HTML5 · UI/UX · Systems</text>
+
+  <!-- Telemetry Metric Row -->
+  <text x="36" y="214" class="mono" font-size="12" fill="#6b7280">mindset.sync</text>
+  <text x="146" y="214" class="mono" font-size="12.5" font-weight="700" fill="#34d399">0.986</text>
+  <text x="202" y="214" class="mono" font-size="11.5" fill="#6b7280">Δ +0.024</text>
+  <rect x="276" y="207" width="160" height="4.5" rx="2.25" fill="#1b2232"/>
+  <rect class="scan-bar" x="276" y="207" width="142" height="4.5" rx="2.25" fill="url(#barGrad)" filter="url(#glowDot)"/>
+
+  <!-- RIGHT PANEL: Animated Dynamic Neural / Tree Routing Graph -->
+  <!-- Branch Paths -->
+  <path id="pTop" d="M594,135 C626,135 642,84 684,84" fill="none" stroke="#252f45" stroke-width="1.5"/>
+  <path id="pMid" d="M594,135 C632,135 648,135 684,135" fill="none" stroke="#303d59" stroke-width="1.5"/>
+  <path id="pBot" d="M594,135 C626,135 642,186 684,186" fill="none" stroke="#252f45" stroke-width="1.5"/>
+
+  <path id="pTopOut" d="M684,84 C724,84 740,135 782,135" fill="none" stroke="#252f45" stroke-width="1.5"/>
+  <path id="pMidOut" d="M684,135 C724,135 740,135 782,135" fill="none" stroke="#303d59" stroke-width="1.5"/>
+  <path id="pBotOut" d="M684,186 C724,186 740,135 782,135" fill="none" stroke="#252f45" stroke-width="1.5"/>
+
+  <path id="pShip" d="M782,135 L868,135" fill="none" stroke="#303d59" stroke-width="1.5"/>
+
+  <!-- Animated Signal Pulses Traveling Along Branches -->
+  <circle r="3" fill="#38bdf8" filter="url(#glowDot)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M594,135 C626,135 642,84 684,84"/>
+  </circle>
+  <circle r="3.2" fill="#818cf8" filter="url(#glowDot)">
+    <animateMotion dur="2.1s" repeatCount="indefinite" path="M594,135 C632,135 648,135 684,135"/>
+  </circle>
+  <circle r="2.8" fill="#34d399" filter="url(#glowDot)">
+    <animateMotion dur="3.0s" repeatCount="indefinite" path="M594,135 C626,135 642,186 684,186"/>
+  </circle>
+  <circle r="2.8" fill="#38bdf8" filter="url(#glowDot)">
+    <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M684,84 C724,84 740,135 782,135"/>
+  </circle>
+  <circle r="3" fill="#818cf8" filter="url(#glowDot)">
+    <animateMotion dur="2.1s" begin="0.9s" repeatCount="indefinite" path="M684,135 C724,135 740,135 782,135"/>
+  </circle>
+  <circle r="2.8" fill="#34d399" filter="url(#glowDot)">
+    <animateMotion dur="3.0s" begin="1.3s" repeatCount="indefinite" path="M684,186 C724,186 740,135 782,135"/>
+  </circle>
+  <circle r="3" fill="#34d399" filter="url(#glowDot)">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M782,135 L868,135"/>
+  </circle>
+
+  <!-- Edge Weights -->
+  <text x="630" y="96" class="mono" font-size="10.5" fill="#6b7280">TS</text>
+  <text x="634" y="128" class="mono" font-size="10.5" fill="#818cf8">0.95</text>
+  <text x="630" y="182" class="mono" font-size="10.5" fill="#6b7280">KT</text>
+
+  <!-- Graph Nodes -->
+  <!-- Root -->
+  <circle cx="594" cy="135" r="8" fill="#0b0e14" stroke="#6b7280" stroke-width="1.8"/>
+  <text x="594" y="162" text-anchor="middle" class="mono" font-size="11" fill="#6b7280">mindset</text>
+
+  <!-- Top: Web -->
+  <circle cx="684" cy="84" r="7.5" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.8" class="node-ring"/>
+  <text x="684" y="66" text-anchor="middle" class="mono" font-size="11" fill="#9ca3af">web</text>
+
+  <!-- Mid: Core -->
+  <circle cx="684" cy="135" r="8.5" fill="#0f172a" stroke="#34d399" stroke-width="2" filter="url(#glowDot)"/>
+  <text x="684" y="159" text-anchor="middle" class="mono" font-size="11" fill="#34d399">core</text>
+
+  <!-- Bot: Android -->
+  <circle cx="684" cy="186" r="7.5" fill="#0b0e14" stroke="#818cf8" stroke-width="1.8" class="node-ring"/>
+  <text x="684" y="211" text-anchor="middle" class="mono" font-size="11" fill="#9ca3af">android</text>
+
+  <!-- Merge: Build -->
+  <circle cx="782" cy="135" r="8" fill="#0b0e14" stroke="#6b7280" stroke-width="1.8"/>
+  <text x="782" y="116" text-anchor="middle" class="mono" font-size="11" fill="#9ca3af">build</text>
+
+  <!-- Out: Ship -->
+  <circle cx="868" cy="135" r="7" fill="#0b0e14" stroke="#34d399" stroke-width="2"/>
+  <text x="868" y="116" text-anchor="middle" class="mono" font-size="11" fill="#e5e7eb">ship</text>
+</svg>
